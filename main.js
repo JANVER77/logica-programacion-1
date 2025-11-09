@@ -1,35 +1,36 @@
-import prompt from "prompt-sync";
+import { compararNum, ordInv } from "./comparar.js"
 
-const input = prompt();
+const order = [];
 
-let n1 = parseInt(input("Ingresa el primer numero"));
-let n2 = parseInt(input("Ingresa el sugundo numero"));
-let n3 = parseInt(input("Ingresa el primer numero"));
+const form = document.getElementById("contador-form");
+form.onsubmit = (e) =>{
+    e.preventDefault();
 
-if(n1 > n2 && n1 > n3){
-    if(n2 >= n3){
-        console.log(`${n1},${n2},${n3}`);
-        console.log(`${n3},${n2},${n1}`);
-    }else{
-        console.log(`${n1},${n3},${n2}`);
-        console.log(`${n2},${n3},${n1}`);
+    // capturo los 3 numero en los input:
+    const n1 = parseInt(document.getElementById("n1").value);
+    const n2 = parseInt(document.getElementById("n2").value);
+    const n3 = parseInt(document.getElementById("n3").value);
+
+    const numOrd = compararNum(n1, n2, n3);
+    const numInv = ordInv(numOrd);
+
+    const list =  document.getElementById("show-numbers");
+
+    const liOrd = document.createElement("li");
+    const liInv = document.createElement("li");
+
+    liOrd.classList.add("item-num");
+    liInv.classList.add("item-num");
+
+    liOrd.textContent = numOrd.join(",");
+    liInv.textContent = numInv.join(",");
+
+    list.appendChild(liOrd);
+    list.appendChild(liInv);
 }
-}else if(n2 > n1 && n2 > n3){
-    if(n1 >= n3){
-        console.log(`${n2},${n1},${n3}`);
-        console.log(`${n3},${n1},${n2}`);
-    }else{
-        console.log(`${n2},${n3},${n1}`);
-        console.log(`${n1},${n3},${n2}`);
-    }
-}else if(n3 > n1 && n3 > n2){
-    if(n1 >= n2){
-        console.log(`${n3},${n1},${n2}`);
-        console.log(`${n2},${n1},${n3}`);
-    }else{
-        console.log(`${n3},${n2},${n1}`);
-        console.log(`${n1},${n2},${n3}`);
-    }
-}else{
-    console.log("no valido");
-}
+
+
+
+
+
+
